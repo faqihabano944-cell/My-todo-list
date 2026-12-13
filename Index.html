@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My To-Do List</title>
+<style>
+body{font-family:Arial; background:#f0f2f5; text-align:center; padding:20px;}
+.box{background:white; max-width:400px; margin:auto; padding:20px; border-radius:15px;}
+input{padding:10px; width:70%; border:1px solid #ddd; border-radius:8px;}
+button{padding:10px 15px; background:#1877f2; color:white; border:none; border-radius:8px;}
+li{list-style:none; background:#f8f9fa; padding:10px; margin:8px 0; border-radius:8px; text-align:left; display:flex; justify-content:space-between;}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>My To-Do List ✅</h2>
+<p>BS CS - 5th Semester Project</p>
+<input id="task" placeholder="Aaj kya karna hai?">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+</div>
+<script>
+function add(){
+let t=document.getElementById("task").value;
+if(t=="") return;
+let li=document.createElement("li");
+li.innerHTML=t + " <span onclick='this.parentElement.remove()' style='color:red; cursor:pointer;'>Delete</span>";
+document.getElementById("list").appendChild(li);
+document.getElementById("task").value="";
+}
+</script>
+</body>
+  </html>
